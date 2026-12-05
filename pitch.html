@@ -4,38 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>音程</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
   <div class="page page-pitch">
-    <div class="pitch-topbar">
-      <button type="button" class="pitch-topbar-btn" id="btn-mic">マイクを開始</button>
-      <button type="button" class="pitch-topbar-btn" id="btn-settings" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false">設定</button>
-    </div>
+    <header class="pitch-header">
+      <nav class="pitch-nav" aria-label="ページ">
+        <a href="index.html">ピアノ</a>
+        <a href="melody.html">メロディ</a>
+        <a href="pitch2.html">音程2</a>
+        <a href="editor.html">JSON</a>
+      </nav>
+      <div class="pitch-topbar">
+        <button type="button" class="pitch-icon-btn" id="btn-mic" aria-pressed="false" aria-label="マイクをオン">
+          <svg class="icon-mic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/>
+            <path d="M7 11.2a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+            <path d="M12 16.2V20M8.2 20h7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+          </svg>
+          <svg class="icon-mic-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/>
+            <path d="M7 11.2a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+            <path d="M12 16.2V20M8.2 20h7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+            <path class="mic-slash-cut" d="M5 5l14 14" fill="none" stroke-width="3.4" stroke-linecap="square"/>
+            <path d="M5 5l14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+          </svg>
+        </button>
+        <button type="button" class="pitch-icon-btn" id="btn-settings" aria-label="設定" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.22-1.12.53-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.4.32.64.22l2.39-.96c.5.41 1.05.73 1.63.94l.36 2.54c.05.24.26.42.5.42h3.84c.24 0 .45-.18.5-.42l.36-2.54c.58-.21 1.13-.53 1.63-.94l2.39.96c.24.1.51 0 .64-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
 
     <main class="main main-pitch">
-      <div class="pitch-top">
-        <div class="pitch-top-inner">
-          <p class="pitch-now" id="pitch-now" aria-live="polite">—</p>
-          <div class="pitch-gauge" id="pitch-gauge" aria-hidden="true">
-            <div class="pitch-gauge-track">
-              <span class="pitch-gauge-slot" style="top:12%"></span>
-              <span class="pitch-gauge-slot" style="top:31%"></span>
-              <span class="pitch-gauge-mark is-center" style="top:50%"></span>
-              <span class="pitch-gauge-slot" style="top:69%"></span>
-              <span class="pitch-gauge-slot" style="top:88%"></span>
-              <div class="pitch-gauge-needle" id="pitch-needle"></div>
-              <div class="pitch-gauge-live" id="pitch-live" hidden></div>
-            </div>
-          </div>
+      <div class="pitch-head">
+      <div class="pitch-controls">
+      <div class="pitch-phrase-wrap" id="phrase-wrap">
+        <p class="pitch-playing" id="pitch-playing">
+          <span class="pitch-playing-name" id="playing-name"></span>
+          <span class="pitch-playing-key" id="playing-key"><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
+        </p>
+        <div class="pitch-phrase-row" id="phrase-row" hidden>
+          <button type="button" class="btn btn-phrase" id="btn-phrase-prev">前</button>
+          <select class="pitch-select" id="phrase-select" aria-label="フレーズ">
+            <option value="all">全部</option>
+          </select>
+          <button type="button" class="btn btn-phrase" id="btn-phrase-next">次</button>
         </div>
-      </div>
-
-      <div class="pitch-phrase-wrap" id="phrase-wrap" hidden>
-        <label class="control-label" id="phrase-label" for="phrase-select">フレーズ</label>
-        <select class="pitch-select" id="phrase-select" aria-labelledby="phrase-label">
-          <option value="all">全部</option>
-        </select>
       </div>
 
       <div class="pitch-transport-row">
@@ -50,20 +67,18 @@
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.5 5.5L8 12l7.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg>
           </button>
           <button type="button" class="btn btn-side btn-semi" id="btn-semi-lower" aria-label="半音下げて再生">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path d="M13 7.5L9.5 12 13 16.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
-              <path d="M15.5 9v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-            </svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
           </button>
-          <button type="button" class="btn btn-play" id="btn-play">
-            <span class="btn-play-main" id="btn-play-label">再生</span>
-            <span class="btn-play-tonic" id="btn-play-tonic">mid1C</span>
+          <button type="button" class="btn btn-play" id="btn-play" aria-label="再生" title="再生" aria-pressed="false">
+            <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M8 5.2v13.6L19 12z" fill="currentColor"/>
+            </svg>
+            <svg class="icon-stop" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <rect x="6.5" y="6.5" width="11" height="11" fill="currentColor"/>
+            </svg>
           </button>
           <button type="button" class="btn btn-side btn-semi" id="btn-semi-higher" aria-label="半音上げて再生">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path d="M11 7.5L14.5 12 11 16.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
-              <path d="M8.5 9v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-            </svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
           </button>
           <button type="button" class="btn btn-side btn-scale" id="btn-scale-higher" aria-label="音階を1音上げて再生">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 5.5L16 12l-7.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg>
@@ -85,6 +100,24 @@
           <ul class="pitch-pattern-menu" id="pattern-menu" role="listbox" aria-labelledby="btn-pattern" hidden></ul>
         </div>
       </div>
+      </div>
+      <div class="pitch-top">
+        <div class="pitch-top-inner">
+          <p class="pitch-now" id="pitch-now" aria-live="polite">-</p>
+          <div class="pitch-gauge" id="pitch-gauge" aria-hidden="true">
+            <div class="pitch-gauge-track">
+              <span class="pitch-gauge-slot" style="top:12%"></span>
+              <span class="pitch-gauge-slot" style="top:31%"></span>
+              <span class="pitch-gauge-mark is-center" style="top:50%"></span>
+              <span class="pitch-gauge-slot" style="top:69%"></span>
+              <span class="pitch-gauge-slot" style="top:88%"></span>
+              <div class="pitch-gauge-needle" id="pitch-needle"></div>
+              <div class="pitch-gauge-live" id="pitch-live" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
 
       <div class="pitch-scroll-wrap">
         <canvas class="pitch-scroll" id="pitch-scroll" width="640" height="220" aria-label="音程バー"></canvas>
@@ -93,13 +126,13 @@
       <div class="keyboard-wrap pitch-keyboard-wrap" id="keyboard-wrap">
         <div class="keyboard" id="keyboard" aria-hidden="true"></div>
       </div>
-      <p class="page-nav"><a href="index.html">ピアノ</a>　<a href="melody.html">メロディ</a>　<a href="editor.html">JSON</a></p>
     </main>
 
     <div class="pitch-start-backdrop" id="mic-start-backdrop">
       <div class="pitch-start-dialog" role="dialog" aria-modal="true" aria-labelledby="mic-start-title">
         <p class="pitch-start-title" id="mic-start-title">マイクを開始してください</p>
         <button type="button" class="pitch-start-btn" id="btn-mic-start">マイクを開始</button>
+        <button type="button" class="pitch-start-skip" id="btn-mic-skip">マイクなしで開始</button>
         <p class="pitch-start-status" id="mic-start-status" aria-live="polite" hidden></p>
       </div>
     </div>
@@ -111,6 +144,15 @@
         <button type="button" class="btn btn-sub" id="btn-settings-close">閉じる</button>
       </div>
       <div class="controls">
+        <div class="control-block">
+          <span class="control-label" id="bar-size-label">音程バーの高さ</span>
+          <div class="segments segments-4" role="radiogroup" aria-labelledby="bar-size-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="sm">小</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-bar="mid">ふつう</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="lg">大</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="xl">特大</button>
+          </div>
+        </div>
         <div class="control-block">
           <span class="control-label" id="label-mode">表記</span>
           <div class="segments" role="radiogroup" aria-labelledby="label-mode">
@@ -155,6 +197,30 @@
           <p class="hint">ひろいは約±40セント。枠は音の位置で、線がその音からこの範囲に入ると緑になる。カラオケの目安で、公式の数値ではない。</p>
         </div>
         <div class="control-block">
+          <span class="control-label" id="interval-label">音の差</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval="off">出さない</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval="on">出す</button>
+          </div>
+          <p class="hint">隣の音との半音差を、前のバーと次のバーのあいだに出す。上は赤、下は青。差が 0 のときは出さない。出す最小の数以上のときだけ出す。</p>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="interval-size-label">数字の大きさ</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-size-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-size="sm">小</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval-size="mid">中</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-size="lg">大</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="interval-min-label">出す最小</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-min-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-min="1">1以上</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-min="2">2以上</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval-min="3">3以上</button>
+          </div>
+        </div>
+        <div class="control-block">
           <label class="control-label" for="mic-select">マイク</label>
           <select class="pitch-select" id="mic-select" aria-label="使うマイク">
             <option value="">読み込み中</option>
@@ -165,6 +231,6 @@
   </div>
   <input id="song-file" type="file" accept=".json,application/json,text/plain,.txt" tabindex="-1" aria-label="曲のJSONを開く" style="position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0">
   <script src="yin.js"></script>
-  <script src="pitch.js?v=9"></script>
+  <script src="pitch.js?v=20"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
   var START_MIDI = 41;
   var END_MIDI = 84;
   var STEP = 0.125;
+  var MIN_QUARTERS = 1 / 12;
   var NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
   var SOLFA = ["ド", "ド#", "レ", "レ#", "ミ", "ファ", "ファ#", "ソ", "ソ#", "ラ", "ラ#", "シ"];
   var BLACK_PC = { 1: true, 3: true, 6: true, 8: true, 10: true };
@@ -112,10 +113,10 @@
     if (!Number.isFinite(n)) return NaN;
     if (n < 0) n = 0;
     var grid = Math.round(n * 8) / 8;
-    var sixth = Math.round(n * 6) / 6;
-    var sixthDist = Math.abs(n - sixth);
+    var twelfth = Math.round(n * 12) / 12;
+    var twelfthDist = Math.abs(n - twelfth);
     var gridDist = Math.abs(n - grid);
-    if (sixthDist <= 0.02 && sixthDist <= gridDist + 1e-9) return sixth;
+    if (twelfthDist <= 0.02 && twelfthDist <= gridDist + 1e-9) return twelfth;
     return grid;
   }
 
@@ -176,6 +177,7 @@
 
   function lengthName(quarters) {
     var table = [
+      [1 / 12, "3連符/16分音符"],
       [0.125, "32分音符"],
       [1 / 6, "3連符/8分音符"],
       [0.25, "16分音符"],
@@ -196,6 +198,10 @@
       if (Math.abs(table[i][0] - quarters) < 1e-4) return table[i][1];
     }
     return formatQuarters(quarters) + "拍";
+  }
+
+  function lengthRangeStatus() {
+    return "長さは16分音符の3連符（0.083拍）から16拍まで。";
   }
 
   function setStatus() {}
@@ -906,7 +912,7 @@
       block.style.left = (noteBox ? noteBox.left : 0) + "px";
       block.style.width = (noteBox ? noteBox.width : 22) + "px";
       block.style.bottom = (abs / STEP) * ROW_H + "px";
-      block.style.height = Math.max(ROW_H, (note.quarters / STEP) * ROW_H) + "px";
+      block.style.height = (note.quarters / STEP) * ROW_H + "px";
       block.setAttribute("role", "button");
       block.tabIndex = 0;
       block.setAttribute("aria-label", midiLabel(note.midi) + "、" + note.measure + "小節、拍" + note.beat);
@@ -1209,7 +1215,7 @@
     var nb = beatsPerMeasure();
     state.notes = data.notes.map(function (n, i) {
       var quarters = musicalTime(n.durationMs / qms);
-      if (!Number.isFinite(quarters) || quarters < STEP) quarters = STEP;
+      if (!Number.isFinite(quarters) || quarters < MIN_QUARTERS) quarters = MIN_QUARTERS;
       if (Math.abs(n.durationMs / qms - quarters) > 0.02) snapped = true;
       var abs = musicalTime(n.startMs / qms);
       if (Math.abs(n.startMs / qms - abs) > 0.02) snapped = true;
@@ -1285,9 +1291,9 @@
       var pitch = Number(data.pitch);
       if (Number.isInteger(pitch) && pitch >= 0 && pitch <= 127) state.pitch = pitch;
       var len = musicalTime(data.lengthQuarters);
-      if (Number.isFinite(len) && len >= STEP && len <= 16) state.lengthQuarters = len;
+      if (Number.isFinite(len) && len >= MIN_QUARTERS && len <= 16) state.lengthQuarters = len;
       var ext = musicalTime(data.extendQuarters);
-      if (Number.isFinite(ext) && ext >= STEP && ext <= 16) state.extendQuarters = ext;
+      if (Number.isFinite(ext) && ext >= MIN_QUARTERS && ext <= 16) state.extendQuarters = ext;
       if (data.breakAt == null || data.breakAt === "") state.breakAt = null;
       else {
         var br = musicalTime(Number(data.breakAt));
@@ -1319,7 +1325,7 @@
         if (midi < 0 || midi > 127) return;
         if (measure < 1 || measure > 64) return;
         if (!Number.isFinite(beat) || beat < 1) return;
-        if (!Number.isFinite(quarters) || quarters < STEP) return;
+        if (!Number.isFinite(quarters) || quarters < MIN_QUARTERS) return;
         if (quarters > 16) quarters = 16;
         var id = Number(n.id);
         if (!Number.isInteger(id) || id < 1) id = state.notes.length + 1;
@@ -1753,16 +1759,16 @@
     } else if (drag.mode === "end") {
       var end = snapTime(abs, note.id, drag.startAbs + drag.startQuarters);
       var quarters = end - drag.startAbs;
-      if (quarters < STEP) quarters = STEP;
+      if (quarters < MIN_QUARTERS) quarters = MIN_QUARTERS;
       if (Math.abs(quarters - note.quarters) > 1e-6) drag.moved = true;
       note.quarters = quarters;
     } else if (drag.mode === "start") {
       var endAbs = drag.startAbs + drag.startQuarters;
       var next = snapTime(abs, note.id, drag.startAbs);
       if (next < 0) next = 0;
-      if (next > endAbs - STEP) next = endAbs - STEP;
+      if (next > endAbs - MIN_QUARTERS) next = endAbs - MIN_QUARTERS;
       var nextQuarters = endAbs - next;
-      if (nextQuarters < STEP) nextQuarters = STEP;
+      if (nextQuarters < MIN_QUARTERS) nextQuarters = MIN_QUARTERS;
       if (Math.abs(next - noteAbs(note)) > 1e-6 || Math.abs(nextQuarters - note.quarters) > 1e-6) drag.moved = true;
       applyAbs(note, next, nb);
       note.quarters = nextQuarters;
@@ -1799,16 +1805,16 @@
 
   function lengthStatus(raw, quarters) {
     if (!(Number.isFinite(raw) && Math.abs(raw - quarters) > 0.001)) return "";
-    var onSixth = Math.abs(quarters * 6 - Math.round(quarters * 6)) < 1e-4;
+    var onTwelfth = Math.abs(quarters * 12 - Math.round(quarters * 12)) < 1e-4;
     var onGrid = Math.abs(quarters * 8 - Math.round(quarters * 8)) < 1e-4;
-    if (onSixth && !onGrid) return "3連符の長さに合わせた。";
+    if (onTwelfth && !onGrid) return "3連符の長さに合わせた。";
     return "32分音符に合わせた。";
   }
 
   function readLength(input) {
     var raw = Number(input.value);
     var quarters = musicalTime(input.value);
-    if (!Number.isFinite(quarters) || quarters < STEP || quarters > 16) return null;
+    if (!Number.isFinite(quarters) || quarters < MIN_QUARTERS || quarters > 16) return null;
     return { raw: raw, quarters: quarters };
   }
 
@@ -1821,7 +1827,7 @@
     var read = readLength(lengthInput);
     if (!read) {
       lengthInput.value = formatQuarters(note.quarters);
-      setStatus("長さは32分音符（0.125拍）から16拍まで。");
+      setStatus(lengthRangeStatus());
       return;
     }
     setStatus(lengthStatus(read.raw, read.quarters));
@@ -1834,7 +1840,7 @@
     var read = readLength(addLengthInput);
     if (!read) {
       addLengthInput.value = formatQuarters(state.lengthQuarters);
-      setStatus("長さは32分音符（0.125拍）から16拍まで。");
+      setStatus(lengthRangeStatus());
       return;
     }
     setStatus(lengthStatus(read.raw, read.quarters));
@@ -1869,7 +1875,7 @@
     if (!notes.length) return;
     var quarters = state.extendQuarters;
     if (quarters > 16) quarters = 16;
-    if (quarters < STEP) quarters = STEP;
+    if (quarters < MIN_QUARTERS) quarters = MIN_QUARTERS;
     var i;
     for (i = 0; i < notes.length; i++) notes[i].quarters = quarters;
     stopPlayback();
@@ -1885,7 +1891,7 @@
     for (i = 0; i < notes.length; i++) {
       var quarters = musicalTime(notes[i].quarters + state.extendQuarters);
       if (quarters > 16) quarters = 16;
-      if (quarters < STEP) quarters = STEP;
+      if (quarters < MIN_QUARTERS) quarters = MIN_QUARTERS;
       notes[i].quarters = quarters;
       last = quarters;
     }
@@ -2327,9 +2333,9 @@
       return;
     }
     var quarters = musicalTime(raw);
-    if (!Number.isFinite(quarters) || quarters < STEP || quarters > 16) {
+    if (!Number.isFinite(quarters) || quarters < MIN_QUARTERS || quarters > 16) {
       syncLengthPreset(addLengthPreset, state.lengthQuarters);
-      setStatus("長さは32分音符（0.125拍）から16拍まで。");
+      setStatus(lengthRangeStatus());
       return;
     }
     state.lengthQuarters = quarters;
@@ -2415,9 +2421,9 @@
       return;
     }
     var quarters = musicalTime(raw);
-    if (!Number.isFinite(quarters) || quarters < STEP || quarters > 16) {
+    if (!Number.isFinite(quarters) || quarters < MIN_QUARTERS || quarters > 16) {
       syncLengthPreset(extendPreset, state.extendQuarters);
-      setStatus("長さは32分音符（0.125拍）から16拍まで。");
+      setStatus(lengthRangeStatus());
       return;
     }
     state.extendQuarters = quarters;

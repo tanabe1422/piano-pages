@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>音程2</title>
+  <link rel="stylesheet" href="styles.css?v=61">
+</head>
+<body>
+  <div class="page page-pitch page-pitch2" data-bar="purple">
+    <div class="pitch2-chrome">
+    <header class="pitch-header">
+      <nav class="pitch-nav" aria-label="ページ">
+        <a href="index.html">ピアノ</a>
+        <a href="melody.html">メロディ</a>
+        <a href="pitch.html">音程</a>
+        <a href="editor.html">JSON</a>
+      </nav>
+      <div class="player-title-row">
+        <p class="pitch-playing" id="pitch-playing">
+          <span class="pitch-playing-name" id="playing-name"></span>
+        </p>
+        <div class="pitch-pattern-wrap player-extra">
+          <button type="button" class="btn btn-side btn-song btn-round" id="btn-song" aria-label="曲を開く" title="曲を開く">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+              </svg>
+          </button>
+          <button type="button" class="btn btn-side btn-pattern btn-round" id="btn-pattern" aria-haspopup="listbox" aria-expanded="false" aria-controls="pattern-menu" aria-label="練習パターンを選ぶ" title="練習パターンを選ぶ">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/>
+              <path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>
+            </svg>
+          </button>
+          <ul class="pitch-pattern-menu" id="pattern-menu" role="listbox" aria-labelledby="btn-pattern" hidden></ul>
+        </div>
+      </div>
+      <div class="pitch-topbar">
+        <button type="button" class="pitch-icon-btn" id="btn-mic" aria-pressed="false" aria-label="マイクをオン">
+          <svg class="icon-mic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19v3"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <rect x="9" y="2" width="6" height="13" rx="3"/>
+          </svg>
+          <svg class="icon-mic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19v3"/>
+            <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>
+            <path d="M16.95 16.95A7 7 0 0 1 5 12v-2"/>
+            <path d="M18.89 13.23A7 7 0 0 0 19 12v-2"/>
+            <path d="m2 2 20 20"/>
+            <path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>
+          </svg>
+        </button>
+        <button type="button" class="pitch-icon-btn" id="btn-settings" aria-label="設定" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+      <div class="player-card">
+        <div class="player-left">
+          <div class="pitch-area" id="phrase-row" hidden>
+            <span class="pitch-area-label">フレーズ</span>
+          <div class="pitch-phrase-row">
+            <div class="phrase-drop" id="phrase-drop">
+              <select class="pitch-select phrase-select-native" id="phrase-select" aria-label="フレーズ" tabindex="-1" aria-hidden="true">
+                <option value="all">全部</option>
+              </select>
+              <button type="button" class="phrase-drop-btn" id="phrase-drop-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="phrase-drop-menu">
+                <span class="phrase-drop-face">
+                  <span id="phrase-drop-label">全部</span>
+                  <span class="phrase-drop-min" aria-hidden="true">フレーズ00</span>
+                </span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul class="phrase-drop-menu" id="phrase-drop-menu" role="listbox" hidden></ul>
+            </div>
+            <button type="button" class="btn btn-phrase btn-round" id="btn-phrase-prev" aria-label="前のフレーズ" title="前のフレーズ">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="btn btn-phrase btn-round" id="btn-phrase-next" aria-label="次のフレーズ" title="次のフレーズ">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          </div>
+          <button type="button" class="btn btn-back5 btn-round" id="btn-back5" aria-label="5秒戻して再生" title="5秒戻して再生">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z"/>
+                <path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z"/>
+              </svg>
+            </button>
+        </div>
+        <button type="button" class="btn btn-play" id="btn-play" aria-label="再生" title="再生" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path fill="currentColor" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+              </svg>
+              <svg class="icon-stop" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" fill="currentColor"/>
+              </svg>
+            </button>
+        <div class="player-right">
+          <div class="after-play">
+            <button type="button" class="btn btn-replay btn-round" id="btn-replay" aria-label="先頭から再生" title="先頭から再生">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          <div class="pitch-area">
+            <span class="pitch-area-label">キー</span>
+          <div class="key-cluster">
+            <div class="key-side">
+          <button type="button" class="btn btn-side btn-oct btn-round" id="btn-oct-lower" aria-label="1オクターブ下げて再生" title="1オクターブ下げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m11 17-5-5 5-5"/>
+              <path d="m18 17-5-5 5-5"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-side btn-scale btn-round" id="btn-scale-lower" aria-label="音階を1音下げて再生" title="音階を1音下げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="btn btn-side btn-semi btn-round" id="btn-semi-lower" aria-label="半音下げて再生" title="半音下げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+            </div>
+            <span class="pitch-playing-key" id="playing-key"><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
+            <div class="key-side">
+          <button type="button" class="btn btn-side btn-semi btn-round" id="btn-semi-higher" aria-label="半音上げて再生" title="半音上げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+          <button type="button" class="btn btn-side btn-scale btn-round" id="btn-scale-higher" aria-label="音階を1音上げて再生" title="音階を1音上げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="btn btn-side btn-oct btn-round" id="btn-oct-higher" aria-label="1オクターブ上げて再生" title="1オクターブ上げて再生">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 17 5-5-5-5"/>
+              <path d="m13 17 5-5-5-5"/>
+            </svg>
+          </button>
+            </div>
+          </div>
+          </div>
+          <div class="pitch-area">
+            <span class="pitch-area-label">再生速度</span>
+          <div class="speed-cluster">
+            <button type="button" class="btn btn-round" id="btn-speed-slower" aria-label="遅くする" title="遅くする">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="speed-badge" id="speed-readout">1.0x</span>
+            <button type="button" class="btn btn-round" id="btn-speed-faster" aria-label="速くする" title="速くする">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          </div>
+          </div>
+          <div class="pitch-area player-readout-area">
+          <div class="player-readout">
+            <p class="pitch-now" id="pitch-now" aria-live="polite">-</p>
+            <div class="pitch-gauge" id="pitch-gauge" aria-hidden="true">
+              <div class="pitch-gauge-track">
+                <div class="pitch-gauge-bar">
+                  <span class="pitch-gauge-zone"></span>
+                </div>
+                <div class="pitch-gauge-live" id="pitch-live" hidden></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </div>
+    </div>
+
+    <main class="main main-pitch">
+      <div class="pitch-scroll-wrap">
+        <canvas class="pitch-scroll" id="pitch-scroll" width="640" height="220" aria-label="音程バー"></canvas>
+      </div>
+
+      <div class="keyboard-wrap pitch-keyboard-wrap" id="keyboard-wrap">
+        <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <div class="pitch-start-backdrop" id="mic-start-backdrop">
+      <div class="pitch-start-dialog" role="dialog" aria-modal="true" aria-labelledby="mic-start-title">
+        <p class="pitch-start-title" id="mic-start-title">マイクを開始してください</p>
+        <button type="button" class="pitch-start-btn" id="btn-mic-start">マイクを開始</button>
+        <button type="button" class="pitch-start-skip" id="btn-mic-skip">マイクなしで開始</button>
+        <p class="pitch-start-status" id="mic-start-status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+
+    <div class="pitch-dialog-backdrop" id="settings-backdrop" hidden></div>
+    <div class="pitch-dialog" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="pitch-dialog-head">
+        <h2 class="pitch-dialog-title" id="settings-title">設定</h2>
+        <button type="button" class="btn btn-sub" id="btn-settings-close">閉じる</button>
+      </div>
+      <div class="controls">
+        <div class="control-block">
+          <span class="control-label" id="bar-theme-label">帯の色</span>
+          <p class="bar-theme-caption">単色</p>
+          <div class="bar-theme-grid" role="radiogroup" aria-labelledby="bar-theme-label">
+            <button type="button" class="bar-theme is-on" role="radio" aria-checked="true" data-bar-theme="purple" aria-label="紫" style="background:#4a1d78"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="ink" aria-label="墨" style="background:#16161c"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="navy" aria-label="紺" style="background:#1a2c4e"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="blue" aria-label="青" style="background:#1d4e89"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="green" aria-label="緑" style="background:#1b4332"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="wine" aria-label="紅" style="background:#6a2436"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="brown" aria-label="茶" style="background:#5c3a2e"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="slate" aria-label="灰" style="background:#3d4454"></button>
+          </div>
+          <p class="bar-theme-caption">グラデーション</p>
+          <div class="bar-theme-grid" role="group" aria-label="グラデーション">
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="purple-fade" aria-label="紫のぼかし" style="background:linear-gradient(180deg,#4a1d78,#6b3a9a)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="magenta" aria-label="紫桃" style="background:linear-gradient(180deg,#3b1764,#a33b78)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="blue-purple" aria-label="青紫" style="background:linear-gradient(180deg,#1a3a6b,#6a3a8a)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="teal" aria-label="青緑" style="background:linear-gradient(180deg,#0e4a52,#1d4e89)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="green-teal" aria-label="緑青" style="background:linear-gradient(180deg,#143d32,#1a6b62)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="sunset" aria-label="赤橙" style="background:linear-gradient(180deg,#6a2436,#c46a3a)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="charcoal" aria-label="墨のぼかし" style="background:linear-gradient(180deg,#121216,#3a3a44)"></button>
+            <button type="button" class="bar-theme" role="radio" aria-checked="false" data-bar-theme="night" aria-label="夜" style="background:linear-gradient(180deg,#241448,#1a3058)"></button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="bar-size-label">音程バーの高さ</span>
+          <div class="segments segments-4" role="radiogroup" aria-labelledby="bar-size-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="sm">小</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-bar="mid">ふつう</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="lg">大</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-bar="xl">特大</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="label-mode">表記</span>
+          <div class="segments" role="radiogroup" aria-labelledby="label-mode">
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-label="letter">英字</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-label="solfa">ドレミ</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-label="both">両方</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="speed-label">速さ</span>
+          <div class="segments segments-4" role="radiogroup" aria-labelledby="speed-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-speed="slower">とても遅い</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-speed="slow">遅い</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-speed="normal">ふつう</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-speed="fast">速い</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <label class="control-label" id="volume-label" for="volume-range">音量</label>
+          <div class="volume-row">
+            <input class="volume-range" id="volume-range" type="range" min="0" max="100" step="1" value="100" aria-labelledby="volume-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <span class="volume-value" id="volume-value">100</span>
+          </div>
+          <p class="hint">再生と、鍵盤を押したときの音の大きさ。100は、音量を足す前のピアノと同じ大きさ。</p>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="skew-label">表示のずれ</span>
+          <div class="segments" role="radiogroup" aria-labelledby="skew-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-skew="early">早める</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-skew="normal">そのまま</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-skew="late">遅らせる</button>
+          </div>
+          <p class="hint">ピアノに合わせて歌う。声の線が枠より右に残るなら「早める」、左に行き過ぎなら「遅らせる」。</p>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="tolerance-label">ぴったり判定</span>
+          <div class="segments" role="radiogroup" aria-labelledby="tolerance-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-tolerance="tight">せまい</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-tolerance="normal">ふつう</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-tolerance="wide">ひろい</button>
+          </div>
+          <p class="hint">ひろいは約±40セント。枠は音の位置で、線がその音からこの範囲に入ると緑になる。カラオケの目安で、公式の数値ではない。</p>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="interval-label">音の差</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval="off">出さない</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval="on">出す</button>
+          </div>
+          <p class="hint">隣の音との半音差を、前のバーと次のバーのあいだに出す。上は赤、下は青。差が 0 のときは出さない。出す最小の数以上のときだけ出す。</p>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="interval-size-label">数字の大きさ</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-size-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-size="sm">小</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval-size="mid">中</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-size="lg">大</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" id="interval-min-label">出す最小</span>
+          <div class="segments" role="radiogroup" aria-labelledby="interval-min-label">
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-min="1">1以上</button>
+            <button type="button" class="segment" role="radio" aria-checked="false" data-interval-min="2">2以上</button>
+            <button type="button" class="segment is-on" role="radio" aria-checked="true" data-interval-min="3">3以上</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <label class="control-label" for="mic-select">マイク</label>
+          <select class="pitch-select" id="mic-select" aria-label="使うマイク">
+            <option value="">読み込み中</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input id="song-file" type="file" accept=".json,application/json,text/plain,.txt" tabindex="-1" aria-label="曲のJSONを開く" style="position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0">
+  <script src="yin.js"></script>
+  <script src="pitch.js?v=30"></script>
+</body>
+</html>
