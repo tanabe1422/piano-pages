@@ -2754,7 +2754,7 @@ body {
     column-gap: 12px;
     row-gap: 20px;
     width: 100%;
-    padding: 16px 12px calc(12px + env(safe-area-inset-bottom));
+    padding: 28px 12px env(safe-area-inset-bottom);
   }
 
   .page-pitch2 .pitch-header,
