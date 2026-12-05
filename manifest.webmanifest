@@ -1,0 +1,8 @@
+{
+  "name": "音程",
+  "short_name": "音程",
+  "start_url": "pitch2.html",
+  "display": "standalone",
+  "background_color": "#4a1d78",
+  "theme_color": "#4a1d78"
+}

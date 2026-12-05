@@ -2739,6 +2739,11 @@ body {
 }
 
 @media (max-width: 900px) {
+  .page-pitch2 {
+    height: 100svh;
+    max-height: 100svh;
+  }
+
   .page-pitch2 .main-pitch {
     order: 1;
   }
