@@ -417,8 +417,9 @@
   function applyAudioSession(forMic) {
     if (!navigator.audioSession) return;
     try {
-      // iOS Safariは、audioSessionがplaybackのままだとgetUserMediaが失敗し、許可の画面も出ない。
-      navigator.audioSession.type = forMic || micOn ? "play-and-record" : "playback";
+      // iOS Safariは、playback や play-and-record のままだと、スマホで流れている再生が止まる。
+      // マイクの許可画面を出す直前だけ play-and-record にし、それ以外は ambient で他の再生と混ぜる。
+      navigator.audioSession.type = forMic ? "play-and-record" : "ambient";
     } catch (e) {}
   }
 
@@ -885,12 +886,48 @@
     if (shiftNumEl) shiftNumEl.textContent = String(Math.abs(value));
   }
 
+  var keySizerEl = playingKeyEl ? playingKeyEl.querySelector(".pitch-key-sizer") : null;
+  var keySizerCache = "";
+
+  function widestNoteLabel() {
+    if (!playingKeyEl || !keySizerEl) return;
+    var cs = getComputedStyle(playingKeyEl);
+    var cacheKey = labelMode + "|" + cs.font + "|" + cs.letterSpacing + "|" + cs.fontWeight;
+    if (keySizerCache === cacheKey && keySizerEl.textContent) return;
+    keySizerCache = cacheKey;
+    var probe = document.createElement("span");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    probe.style.whiteSpace = "nowrap";
+    probe.style.font = cs.font;
+    probe.style.fontWeight = cs.fontWeight;
+    probe.style.fontSize = cs.fontSize;
+    probe.style.fontFamily = cs.fontFamily;
+    probe.style.letterSpacing = cs.letterSpacing;
+    document.body.appendChild(probe);
+    var best = "";
+    var bestW = -1;
+    var midi;
+    for (midi = TONIC_MIN; midi <= END_MIDI; midi++) {
+      probe.textContent = formatNote(midi);
+      var w = probe.offsetWidth;
+      if (w > bestW) {
+        bestW = w;
+        best = probe.textContent;
+      }
+    }
+    probe.remove();
+    keySizerEl.textContent = best;
+  }
+
   function showKeyText(text) {
     if (playingKeyEl) playingKeyEl.classList.remove("is-shift");
     if (shiftSignEl) {
       shiftSignEl.textContent = "";
       delete shiftSignEl.dataset.sign;
     }
+    widestNoteLabel();
     if (shiftNumEl) shiftNumEl.textContent = text || "";
   }
 
@@ -2552,7 +2589,7 @@
       syncMicButton();
       clearMicStartError();
       setMicStartVisible(false);
-      applyAudioSession(true);
+      applyAudioSession(false);
       refreshNowDisplay();
       return refreshMicList().catch(function () {});
     }).catch(function (err) {
@@ -2718,6 +2755,17 @@
   if (btnSpeedFaster) {
     btnSpeedFaster.addEventListener("click", function () {
       stepSpeed(1);
+    });
+  }
+  var btnKeys = document.getElementById("btn-keys");
+  if (btnKeys) {
+    btnKeys.addEventListener("click", function () {
+      var page = document.querySelector(".page-pitch2");
+      if (!page) return;
+      var open = page.classList.toggle("is-keys-open");
+      btnKeys.setAttribute("aria-pressed", open ? "true" : "false");
+      btnKeys.setAttribute("aria-label", open ? "鍵盤を閉じる" : "鍵盤を開く");
+      btnKeys.title = open ? "鍵盤を閉じる" : "鍵盤を開く";
     });
   }
   updateSpeedUi();
@@ -2944,6 +2992,12 @@
   updateTonicMark();
   updateTransposeButtons();
   updatePlayButton();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      keySizerCache = "";
+      if (playingKeyEl && !playingKeyEl.classList.contains("is-shift")) widestNoteLabel();
+    });
+  }
   refreshNowDisplay();
   refreshMicList();
   drawFrame();

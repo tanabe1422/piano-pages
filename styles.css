@@ -914,6 +914,32 @@ body {
   transform: translateY(-0.047em);
 }
 
+.pitch-playing-key:not(.is-shift) {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+  max-width: none;
+  overflow: visible;
+}
+
+.pitch-playing-key:not(.is-shift) .pitch-shift-sign {
+  display: none;
+}
+
+.pitch-playing-key:not(.is-shift) .pitch-key-sizer,
+.pitch-playing-key:not(.is-shift) .pitch-shift-num {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.pitch-key-sizer {
+  visibility: hidden;
+}
+
+.pitch-playing-key.is-shift .pitch-key-sizer {
+  display: none;
+}
+
 .pitch-phrase-row {
   display: flex;
   align-items: center;
@@ -2385,6 +2411,10 @@ body {
   font-weight: 700;
 }
 
+.page-pitch2 .pitch-playing-key:not(.is-shift) {
+  display: inline-grid;
+}
+
 .page-pitch2 .btn-round {
   display: inline-flex;
   align-items: center;
@@ -2672,5 +2702,159 @@ body {
   margin-top: 0;
   border: 0;
   background: linear-gradient(0deg, var(--pitch2-from, #4a1d78), var(--pitch2-to, #4a1d78));
+}
+
+.page-pitch2 .btn-keys {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .page-pitch2 .main-pitch {
+    order: 1;
+  }
+
+  .page-pitch2 .pitch2-chrome {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: center;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 20px;
+    width: 100%;
+    padding: 10px 12px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .page-pitch2 .pitch-header,
+  .page-pitch2 .pitch-topbar,
+  .page-pitch2 .player-title-row,
+  .page-pitch2 .pitch-pattern-wrap,
+  .page-pitch2 #phrase-row:not([hidden]),
+  .page-pitch2 .pitch-phrase-row,
+  .page-pitch2 .player-card,
+  .page-pitch2 .player-left,
+  .page-pitch2 .player-right,
+  .page-pitch2 .after-play,
+  .page-pitch2 .pitch-area:not([hidden]):not(.player-readout-area):not(#phrase-row),
+  .page-pitch2 .key-cluster,
+  .page-pitch2 .key-side {
+    display: contents;
+  }
+
+  .page-pitch2 .pitch-nav,
+  .page-pitch2 #btn-song,
+  .page-pitch2 #btn-pattern,
+  .page-pitch2 .player-readout-area,
+  .page-pitch2 .pitch-area-label,
+  .page-pitch2 .btn-oct,
+  .page-pitch2 .btn-scale,
+  .page-pitch2 #btn-phrase-prev,
+  .page-pitch2 #btn-phrase-next,
+  .page-pitch2 #btn-back5,
+  .page-pitch2 #btn-replay,
+  .page-pitch2 .speed-cluster,
+  .page-pitch2 .pitch-playing:has(.pitch-playing-name:empty) {
+    display: none;
+  }
+
+  .page-pitch2 .pitch-playing {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .page-pitch2 .pitch-playing-name {
+    max-width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .page-pitch2 #btn-semi-lower { grid-column: 2; grid-row: 2; }
+  .page-pitch2 #playing-key { grid-column: 3; grid-row: 2; }
+  .page-pitch2 #btn-semi-higher { grid-column: 4; grid-row: 2; }
+
+  .page-pitch2 #btn-keys { grid-column: 1; grid-row: 3; }
+  .page-pitch2 #btn-mic { grid-column: 2; grid-row: 3; }
+  .page-pitch2 .player-card > .btn-play {
+    grid-column: 3;
+    grid-row: 3;
+    width: 64px;
+    min-width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+  }
+  .page-pitch2 .phrase-drop { grid-column: 4; grid-row: 3; }
+  .page-pitch2 #btn-settings { grid-column: 5; grid-row: 3; }
+
+  .page-pitch2 .phrase-drop-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    max-width: 40px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .page-pitch2 .phrase-drop-face {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .page-pitch2 #btn-semi-lower,
+  .page-pitch2 #btn-semi-higher,
+  .page-pitch2 #btn-keys,
+  .page-pitch2 #btn-mic,
+  .page-pitch2 #btn-song,
+  .page-pitch2 #btn-settings {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .page-pitch2 .btn-keys {
+    display: inline-flex;
+  }
+
+  .page-pitch2 .pitch-playing-key,
+  .page-pitch2 .pitch-playing-key.is-shift {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .page-pitch2 .phrase-drop-menu,
+  .page-pitch2 .pitch-pattern-menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+
+  .page-pitch2 .pitch-keyboard-wrap {
+    display: none;
+  }
+
+  .page-pitch2.is-keys-open .pitch-keyboard-wrap {
+    display: block;
+  }
+
+  .page-pitch2 .keyboard {
+    height: 100px;
+  }
+
+  .page-pitch2 .btn-keys[aria-pressed="true"] {
+    background: #fff;
+    color: var(--pitch2-ink, #4a1d78);
+  }
 }
 

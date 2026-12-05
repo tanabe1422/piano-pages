@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>音程</title>
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
   <div class="page page-pitch">
@@ -44,7 +44,7 @@
       <div class="pitch-phrase-wrap" id="phrase-wrap">
         <p class="pitch-playing" id="pitch-playing">
           <span class="pitch-playing-name" id="playing-name"></span>
-          <span class="pitch-playing-key" id="playing-key"><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
+          <span class="pitch-playing-key" id="playing-key"><span class="pitch-key-sizer" aria-hidden="true"></span><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
         </p>
         <div class="pitch-phrase-row" id="phrase-row" hidden>
           <button type="button" class="btn btn-phrase" id="btn-phrase-prev">前</button>
@@ -231,6 +231,6 @@
   </div>
   <input id="song-file" type="file" accept=".json,application/json,text/plain,.txt" tabindex="-1" aria-label="曲のJSONを開く" style="position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0">
   <script src="yin.js"></script>
-  <script src="pitch.js?v=20"></script>
+  <script src="pitch.js?v=22"></script>
 </body>
 </html>

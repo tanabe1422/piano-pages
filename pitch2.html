@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>音程2</title>
-  <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="styles.css?v=65">
 </head>
 <body>
   <div class="page page-pitch page-pitch2" data-bar="purple">
@@ -125,7 +125,7 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
           </button>
             </div>
-            <span class="pitch-playing-key" id="playing-key"><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
+            <span class="pitch-playing-key" id="playing-key"><span class="pitch-key-sizer" aria-hidden="true"></span><span class="pitch-shift-sign" id="shift-sign"></span><span class="pitch-shift-num" id="shift-num"></span></span>
             <div class="key-side">
           <button type="button" class="btn btn-side btn-semi btn-round" id="btn-semi-higher" aria-label="半音上げて再生" title="半音上げて再生">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -142,6 +142,12 @@
             </div>
           </div>
           </div>
+          <button type="button" class="btn btn-round btn-keys" id="btn-keys" aria-pressed="false" aria-controls="keyboard-wrap" aria-label="鍵盤を開く" title="鍵盤を開く">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M8 5v6M12 5v6M16 5v6"/>
+            </svg>
+          </button>
           <div class="pitch-area">
             <span class="pitch-area-label">再生速度</span>
           <div class="speed-cluster">
@@ -310,6 +316,6 @@
   </div>
   <input id="song-file" type="file" accept=".json,application/json,text/plain,.txt" tabindex="-1" aria-label="曲のJSONを開く" style="position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0">
   <script src="yin.js"></script>
-  <script src="pitch.js?v=30"></script>
+  <script src="pitch.js?v=33"></script>
 </body>
 </html>
