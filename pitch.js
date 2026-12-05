@@ -1388,6 +1388,13 @@
     if (!page) return;
     if (!BAR_THEMES[id]) id = "purple";
     page.setAttribute("data-bar", id);
+    var surround = getComputedStyle(page).getPropertyValue("--pitch2-from").trim();
+    if (surround) {
+      document.documentElement.style.backgroundColor = surround;
+      document.body.style.backgroundColor = surround;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", surround);
+    }
     document.querySelectorAll("[data-bar-theme]").forEach(function (btn) {
       var on = btn.getAttribute("data-bar-theme") === id;
       btn.classList.toggle("is-on", on);
